@@ -22,7 +22,7 @@ FROM ghcr.io/astral-sh/uv:0.13.6 AS uv
 
 
 # ─── builder: locked dependencies only ───────────────────────────────────────
-FROM python:3.14-slim AS builder
+FROM python:3.15-slim AS builder
 COPY --from=uv /uv /uvx /usr/local/bin/
 
 ENV UV_COMPILE_BYTECODE=1 \
@@ -44,7 +44,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 
 # ─── runner: final image ─────────────────────────────────────────────────────
-FROM python:3.14-slim AS runner
+FROM python:3.15-slim AS runner
 
 ENV PATH="/app/.venv/bin:$PATH" \
     PYTHONUNBUFFERED=1 \
