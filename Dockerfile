@@ -18,7 +18,7 @@
 #   - The same image runs the API (entrypoint), the worker and the one-off migrate job (compose overrides entrypoint).
 #   - The HTTP HEALTHCHECK is for the API; the worker overrides it with `python -m app.worker --check`.
 
-FROM ghcr.io/astral-sh/uv:0.13.6 AS uv
+FROM ghcr.io/astral-sh/uv:0.13.13 AS uv
 
 
 # ─── builder: locked dependencies only ───────────────────────────────────────
